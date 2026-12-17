@@ -9,21 +9,26 @@
 
 ## 1. Hatókör
 
-*Készítette: <név>*
+*Készítette: Maixner Dominik*
 
-**A vizsgaremek egy mondatban:** <…>
+**A vizsgaremek egy mondatban:** A Hify célja a zenehallgatás- és készítés könnyen elérhetővé tétele mind hallgatóknak, mind művészeknek.
 
-**Célcsoport (a UX-alaplapból):** <demográfia · felhasználói szándék · informatikai előképzettség>
+**Célcsoport (a UX-alaplapból):** 16-50 éves zenerajongók, producerek · zene hallgatása, zene-alapanyagok (pl. sample-ök) beszerzése · nem igényel informatikai előképzettséget
 
 ### 1.1 Mi tartozik a hatókörbe?
 
-- <…>
+- accessibility
+- zenehallgatás
+- információs oldalak (profiloldalak)
+- backend pen-test
 
 ### 1.2 Mi nem tartozik a hatókörbe, és miért?
 
 | Kizárt elem | Indoklás |
 |---|---|
-| <pl. külső fizetési szolgáltató> | <…> |
+| OAuth bejelentkezés | külső könyvtár által kezelt |
+| Extenzív zenehallgatás | nem lehet nagy fájlokat tárolni GitHub-on (tömörítetlen zenék) |
+| Zeneletöltés | letöltések végeredményét nem lehet vizsgálni automatikus teszteléssel |
 
 ### 1.3 Tesztelendő követelmények
 
@@ -31,8 +36,18 @@ Legalább 8 funkcionális (R1, R2, …) és 3 nemfunkcionális/UX (UX-1, UX-2, �
 
 | ID | Követelmény (ellenőrizhető állítás) | Típus |
 |---|---|---|
-| R1 | <…> | funkcionális |
-| UX-1 | <…> | UX |
+| R1 | fiókbejelentkezés sikeres adatokkal átirányít a főoldalra | funkcionális |
+| R2 | bejelentkezett felhasználó kedvelt zenéi elmentve a kedvelt zenék listájába | funkcionális |
+| R3 | nem bejelentkezett (anonymous) felhasználó nem tud zenéket lementeni, bejelentkezési ablak ugrik fel | funkcionális |
+| R4 | alkotói profil bekapcsolása esetén elérhetővé válik a részletes információ rész a zene adatlapjában | funkcionális |
+| R5 | anonymous felhasználó a bal alsó sarokban a saját profilja helyett bejelentkezés gombot lát | funkcionális |
+| R6 | ha egy feltöltött zene meghaladja az 50 MB méretet, hibaüzenetet kap | funkcionális |
+| R7 | ha bejelentkezett felhasználó törli a profilképét, az azonnal törlődik az adatbázisból | funkcionális |
+| R8 | alkotói és hallgatói felhasználó nem fér hozzá a moderációs pulthoz | funkcionális |
+| R9 | értékelés posztolása után a megjelenített vélemények száma és az összesített átlagvélemény aránya azonnal frissül | funkcionális |
+| UX-1 | a hibaüzenet részletes leírást ad arról, hogy mi történt, és nem a felhasználót hibáztatja | UX |
+| UX-2 | regisztráció legfeljebb 2 perc alatt sikeresen végrehajtható | UX |
+| UX-3 | ha alkotói profil letölt egy zenerészt, felugrik egy köszönetnyilvánítási ablak, ami részletezi, hogyan kezelje az alkotó a copyright/copyleft attribúciót | UX |
 
 ---
 
