@@ -44,14 +44,14 @@ V = valószínűség (1–3), H = hatás (1–3), P = V × H. Kötelező: legal�
 
 | ID | Kockázat | Típus | V | H | P | Indoklás (1 mondat) |
 |---|---|---|---:|---:|---:|---|
-| K1 | Root alapjelszó | jogosultság | 3 | 3 | 9 | Ha egy root jogosultságú felhasználónak nincs megváltoztatva a jelszava, akkor egy könnyú támadási vektor lehet.|
-| K2 | Adatbázis feltörése | jogosultság | 2 | 2 | 4 | Az adatbázishoz jogosulatlan személyek hozzáférést nyernek. |
+| K1 | Pszichológia manipuláció (Social Engineering) | jogosultság | 1 | 3 | 3 | Ezzel a módszerrel jogosulatlan emberek hozzáférhetnek szenzitív információhoz informatikai rendszer sebezhetőség nélkül. |
+| K2 | Adatbázis feltörése | jogosultság | 1 | 3 | 3 | Az adatbázishoz jogosulatlan személyek hozzáférést nyernek. |
 | K3 | Jelszavak helytelen tárolása | adatintegritás | 2 | 3 | 6 | Az adatbázisban ha 'clear text'-ként vannak tárolva a jelszavak, akkor egy adat szivárgásnál kritikus adat is kikerülhet. |
-| K4 | Adatbázis korrupció | adatintegritás | 1 | 3 | 3 | Az összes adat elvesztése katasztrofális lenne. |
-| K5 | Felhasználó nem találja a zeneszámot | használhatóság | 2 | 1 | 2 |  |
-| K7 |  | használhatóság | | | | <…> |
-| K8 | <…> | használhatóság | | | | <…> |
-| K6 | <…> | használhatóság | | | | <…> |
+| K4 | Adatbázis korrupció | adatintegritás | 1 | 2  | 3 | Egyes adatok migrácó során elveszhetnek, amennyiben helytelenül vannak kezelve, merevlemez meghibásodás. |
+| K5 | Race condition | használhatóság / adatinegritás | 2 | 3 | 3 | Amikor a rendszer állapota rossz sorrendben változik meg. |
+| K6 | Dependency sebeszhetőség | használhatóság | 2 | 2 | 4 | Valamilyen külső csomagban találnak sebezhetőséget amivel a mi alkalmazásunk is veszélybe kerülhet.  |
+| K7 | Irás közbeni leállás | használhatóság | 1 | 2 | 2 | Ha a gazdagép leáll mikozben valamilyen adatot ír az háttértárra akkor megsérülhet az adat. |
+| K8 | Scope-on kivüli változtatások | használhatóság | 1 | 1 | 1 | A fejlesztés közben el kell különíteni a hibajavitást, új funkció létrehozását, stb... egymástól! |
 
 ---
 
