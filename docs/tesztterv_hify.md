@@ -38,15 +38,20 @@ Legalább 8 funkcionális (R1, R2, …) és 3 nemfunkcionális/UX (UX-1, UX-2, �
 
 ## 2. Kockázatlista
 
-*Készítette: <név>*
+*Készítette: Gattyán Tamás*
 
 V = valószínűség (1–3), H = hatás (1–3), P = V × H. Kötelező: legalább 1 jogosultsági/biztonsági, 1 adatintegritási és 1 használhatósági kockázat.
 
 | ID | Kockázat | Típus | V | H | P | Indoklás (1 mondat) |
 |---|---|---|---:|---:|---:|---|
-| K1 | <…> | jogosultság | | | | <…> |
-| K2 | <…> | adatintegritás | | | | <…> |
-| K3 | <…> | használhatóság | | | | <…> |
+| K1 | Root alapjelszó | jogosultság | 3 | 3 | 9 | Ha egy root jogosultságú felhasználónak nincs megváltoztatva a jelszava, akkor egy könnyú támadási vektor lehet.|
+| K2 | Adatbázis feltörése | jogosultság | 2 | 2 | 4 | Az adatbázishoz jogosulatlan személyek hozzáférést nyernek. |
+| K3 | Jelszavak helytelen tárolása | adatintegritás | 2 | 3 | 6 | Az adatbázisban ha 'clear text'-ként vannak tárolva a jelszavak, akkor egy adat szivárgásnál kritikus adat is kikerülhet. |
+| K4 | Adatbázis korrupció | adatintegritás | 1 | 3 | 3 | Az összes adat elvesztése katasztrofális lenne. |
+| K5 | Felhasználó nem találja a zeneszámot | használhatóság | 2 | 1 | 2 |  |
+| K7 |  | használhatóság | | | | <…> |
+| K8 | <…> | használhatóság | | | | <…> |
+| K6 | <…> | használhatóság | | | | <…> |
 
 ---
 
