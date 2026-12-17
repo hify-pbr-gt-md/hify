@@ -91,25 +91,25 @@ public async Task <MetodusNev>()
 
 ## 4. Környezet, tesztadat, CI
 
-*Készítette: <név>*
+*Készítette: Maixner Dominik*
 
-- **Tesztkörnyezet(ek):** <helyi gép / tesztszerver / CI-runner>
-- **Adatbázis:** <típus, verzió>
-- **Böngésző(k):** <név, verzió>
-- **Konfiguráció forrása:** <`appsettings.Test.json` / környezeti változó> – beégetett URL és jelszó nélkül
-- **Tesztadatok és szerepkörök:** <…>
-- **Az adatbázis visszaállítása minden futás előtt:** <seed script / tranzakció-visszagörgetés / újralétrehozás>
+- **Tesztkörnyezet(ek):** CI-runner (GitHub, Ubuntu VM)
+- **Adatbázis:** PostgreSQL v19.0
+- **Böngésző(k):** Google Chrome >=156.0.8078.159; Mozilla Firefox >= 162.0 | UX: Zen >1.26b
+- **Konfiguráció forrása:** dotenv fájl
+- **Tesztadatok és szerepkörök:** felhasználók: 5 hallgató, 3 alkotó, 1 moderátor, 1 analitika; zene: 1 kis hangfájl
+- **Az adatbázis visszaállítása minden futás előtt:** migráció; seedelés; factory 
 
 | Tesztcsoport | CI-ban fut (GitHub Actions / GitLab CI)? | Csak manuális? |
 |---|---|---|
-| Unit | | |
-| ILT | | |
-| SLT / E2E | | |
-| UAT | | |
-| UX / hozzáférhetőség | | |
+| Unit | igen | nem |
+| ILT | nem | nem |
+| SLT / E2E | nem | nem |
+| UAT | nem | igen |
+| UX / hozzáférhetőség | nem | igen |
 
-- **Belépési feltétel:** <…>
-- **Kilépési feltétel:** <…>
+- **Belépési feltétel:** CI zöld, minimum 1 review a pull request-re (nem a PR készítője); nincsenek build, migration vagy seedelés hibák
+- **Kilépési feltétel:** minor/patch: unit, integrációs, e2e, UX/accessibility tesztek; major: UAT tesztek sikeresek. Az automatizált tesztek 100%-a hibátlan, manuális tesztek közül hibás kimenetűek jelezve a PR body-ban; nincs merge conflict
 
 ---
 
