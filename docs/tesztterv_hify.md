@@ -67,7 +67,7 @@ V = valószínűség (1–3), H = hatás (1–3), P = V × H. Kötelező: legal�
 
 ## 3. Nyomon követhetőségi mátrix
 
-*Készítette: <név>*
+*Készítette: Petényi Bence Roland*
 
 Minden P ≥ 6 kockázathoz legalább két teszt, két különböző szinten. Legalább 15 sor. A kritikus user-flow pozitív útja és legalább két hibaága külön E2E-teszt.
 
