@@ -1,9 +1,9 @@
-# Tesztterv – <vizsgaremek neve>
+# Tesztterv – Hify
 
-- **Csapat:** <csapatnév>
-- **Tagok:** <név 1>, <név 2>, <név 3>
-- **Repó:** <GitLab-link>
-- **Utolsó módosítás:** <ÉÉÉÉ.HH.NN.>
+- **Csapat:** Hify
+- **Tagok:** Petényi Bence Roland, Gattyán Tamás, Maixner Dominik
+- **Repó:** https://github.com/hify-pbr-gt-md/hify
+- **Utolsó módosítás:** 2026.12.17.
 
 ---
 
