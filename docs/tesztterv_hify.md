@@ -34,20 +34,16 @@
 
 Legalább 8 funkcionális (R1, R2, …) és 3 nemfunkcionális/UX (UX-1, UX-2, …) követelmény.
 
-| ID | Követelmény (ellenőrizhető állítás) | Típus |
-|---|---|---|
-| R1 | fiókbejelentkezés sikeres adatokkal átirányít a főoldalra | funkcionális |
-| R2 | bejelentkezett felhasználó kedvelt zenéi elmentve a kedvelt zenék listájába | funkcionális |
-| R3 | nem bejelentkezett (anonymous) felhasználó nem tud zenéket lementeni, bejelentkezési ablak ugrik fel | funkcionális |
-| R4 | alkotói profil bekapcsolása esetén elérhetővé válik a részletes információ rész a zene adatlapjában | funkcionális |
-| R5 | anonymous felhasználó a bal alsó sarokban a saját profilja helyett bejelentkezés gombot lát | funkcionális |
-| R6 | ha egy feltöltött zene meghaladja az 50 MB méretet, hibaüzenetet kap | funkcionális |
-| R7 | ha bejelentkezett felhasználó törli a profilképét, az azonnal törlődik az adatbázisból | funkcionális |
-| R8 | alkotói és hallgatói felhasználó nem fér hozzá a moderációs pulthoz | funkcionális |
-| R9 | értékelés posztolása után a megjelenített vélemények száma és az összesített átlagvélemény aránya azonnal frissül | funkcionális |
-| UX-1 | a hibaüzenet részletes leírást ad arról, hogy mi történt, és nem a felhasználót hibáztatja | UX |
-| UX-2 | regisztráció legfeljebb 2 perc alatt sikeresen végrehajtható | UX |
-| UX-3 | ha alkotói profil letölt egy zenerészt, felugrik egy köszönetnyilvánítási ablak, ami részletezi, hogyan kezelje az alkotó a copyright/copyleft attribúciót | UX |
+| ID | Kockázat | Típus | V | H | P | Indoklás (1 mondat) |
+|---|---|---|---:|---:|---:|---|
+| K1 | Pszichológiai manipuláció (Social Engineering) | jogosultság | 1 | 3 | 3 | Ezzel a módszerrel jogosulatlan személyek hozzáférhetnek szenzitív információhoz informatikai rendszer sebezhetőség nélkül. |
+| K2 | Adatbázis feltörése | jogosultság | 1 | 3 | 3 | Az adatbázishoz jogosulatlan személyek hozzáférést nyernek. |
+| K3 | Jelszavak helytelen tárolása | adatintegritás | 2 | 3 | 6 | Az adatbázisban ha 'clear text'-ként vannak tárolva a jelszavak, akkor egy adat szivárgásnál kritikus adat is kikerülhet. |
+| K4 | Adatbázis korrupció | adatintegritás | 1 | 2  | 3 | Egyes adatok migrácó során elveszhetnek, amennyiben helytelenül vannak kezelve. |
+| K5 | Race condition | használhatóság / adatinegritás | 2 | 3 | 3 | Amikor a rendszer állapota rossz sorrendben változik meg. |
+| K6 | Dependency-sebezhetőség | használhatóság | 2 | 2 | 4 | Valamilyen külső csomagban sebezhetőséget fedeznek fel amely miatt a mi alkalmazásunk is veszélybe kerülhet.  |
+| K7 | Írás közbeni leállás | használhatóság | 1 | 2 | 2 | Ha a gazdagép leáll miközben valamilyen adatot ír a háttértárra akkor megsérülhet az adat. |
+| K8 | Scope-on kívüli változtatások | használhatóság | 1 | 1 | 1 | A fejlesztés során el kell különíteni egymástól a hibajavításokat, az új funkciók létrehozását és az egyéb változtatásokat. |
 
 ---
 
@@ -59,11 +55,11 @@ V = valószínűség (1–3), H = hatás (1–3), P = V × H. Kötelező: legal�
 
 | ID | Kockázat | Típus | V | H | P | Indoklás (1 mondat) |
 |---|---|---|---:|---:|---:|---|
-| K1 | Pszichológia manipuláció (Social Engineering) | jogosultság | 1 | 3 | 3 | Ezzel a módszerrel jogosulatlan emberek hozzáférhetnek szenzitív információhoz informatikai rendszer sebezhetőség nélkül. |
-| K2 | Adatbázis feltörése | jogosultság | 1 | 3 | 3 | Az adatbázishoz jogosulatlan személyek hozzáférést nyernek. |
-| K3 | Jelszavak helytelen tárolása | adatintegritás | 2 | 3 | 6 | Az adatbázisban ha 'clear text'-ként vannak tárolva a jelszavak, akkor egy adat szivárgásnál kritikus adat is kikerülhet. |
-| K4 | Adatbázis korrupció | adatintegritás | 1 | 2  | 3 | Egyes adatok migrácó során elveszhetnek, amennyiben helytelenül vannak kezelve. |
-| K5 | Race condition | használhatóság / adatinegritás | 2 | 3 | 3 | Amikor a rendszer állapota rossz sorrendben változik meg. |
+| K1 | Pszichológia manipuláció (Social Engineering) | jogosultság | 1 | 3 | 3 | Ezzel a módszerrel jogosulatlan emberek hozzáférhetnek szenzitív információkhoz informatikai rendszer exploit nélkül. |
+| K2 | Adatbázis feltörése | jogosultság | 1 | 3 | 3 | Az adatbázishoz jogosulatlan személyek hozzáférést nyerhetnek. |
+| K3 | Jelszavak helytelen tárolása | adatintegritás | 2 | 3 | 6 | Az adatbázisban ha „clear text”-ként vannak tárolva a jelszavak, akkor egy adatszivárgás során kritikus adatok is kikerülhetnek. |
+| K4 | Adatbázis-korrupció | adatintegritás | 1 | 2  | 3 | Egyes adatok migráció során elveszhetnek, amennyiben helytelenül vannak kezelve. |
+| K5 | Race condition | használhatóság / adatintegritás | 2 | 3 | 3 | Akkor fordul elő, amikor a rendszer állapota nem megfelelő sorrendben változik meg. |
 | K6 | Dependency sebeszhetőség | használhatóság | 2 | 2 | 4 | Valamilyen külső csomagban találnak sebezhetőséget amivel a mi alkalmazásunk is veszélybe kerülhet.  |
 | K7 | Irás közbeni leállás | használhatóság | 1 | 2 | 2 | Ha a gazdagép leáll mikozben valamilyen adatot ír az háttértárra akkor megsérülhet az adat. |
 | K8 | Scope-on kivüli változtatások | használhatóság | 1 | 1 | 1 | A fejlesztés közben el kell különíteni a hibajavitást, új funkció létrehozását, stb... egymástól! |
