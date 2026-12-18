@@ -60,7 +60,7 @@ V = valószínűség (1–3), H = hatás (1–3), P = V × H. Kötelező: legal�
 | K3 | Jelszavak helytelen tárolása | adatintegritás | 2 | 3 | 6 | Az adatbázisban ha „clear text”-ként vannak tárolva a jelszavak, akkor egy adatszivárgás során kritikus adatok is kikerülhetnek. |
 | K4 | Adatbázis-korrupció | adatintegritás | 1 | 2  | 3 | Egyes adatok migráció során elveszhetnek, amennyiben helytelenül vannak kezelve. |
 | K5 | Race condition | használhatóság / adatintegritás | 2 | 3 | 3 | Akkor fordul elő, amikor a rendszer állapota nem megfelelő sorrendben változik meg. |
-| K6 | Dependency sebeszhetőség | használhatóság | 2 | 2 | 4 | Valamilyen külső csomagban találnak sebezhetőséget amivel a mi alkalmazásunk is veszélybe kerülhet.  |
+| K6 | Dependency sebezhetőség | használhatóság | 2 | 2 | 4 | Valamilyen külső csomagban találnak sebezhetőséget amivel a mi alkalmazásunk is veszélybe kerülhet.  |
 | K7 | Irás közbeni leállás | használhatóság | 1 | 2 | 2 | Ha a gazdagép leáll mikozben valamilyen adatot ír az háttértárra akkor megsérülhet az adat. |
 | K8 | Scope-on kivüli változtatások | használhatóság | 1 | 1 | 1 | A fejlesztés közben el kell különíteni a hibajavitást, új funkció létrehozását, stb... egymástól! |
 
