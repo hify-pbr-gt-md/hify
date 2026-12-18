@@ -61,7 +61,7 @@ V = valószínűség (1–3), H = hatás (1–3), P = V × H. Kötelező: legal�
 | K4 | Adatbázis-korrupció | adatintegritás | 1 | 2  | 3 | Egyes adatok migráció során elveszhetnek, amennyiben helytelenül vannak kezelve. |
 | K5 | Race condition | használhatóság / adatintegritás | 2 | 3 | 3 | Akkor fordul elő, amikor a rendszer állapota nem megfelelő sorrendben változik meg. |
 | K6 | Dependency sebezhetőség | használhatóság | 2 | 2 | 4 | Valamilyen külső csomagban találnak sebezhetőséget amivel a mi alkalmazásunk is veszélybe kerülhet.  |
-| K7 | Irás közbeni leállás | használhatóság | 1 | 2 | 2 | Ha a gazdagép leáll mikozben valamilyen adatot ír az háttértárra akkor megsérülhet az adat. |
+| K7 | Írás közbeni leállás | használhatóság | 1 | 2 | 2 | Ha a gazdagép leáll miközben valamilyen adatot ír a háttértárra akkor az adat korruptálódhat. |
 | K8 | Scope-on kivüli változtatások | használhatóság | 1 | 1 | 1 | A fejlesztés közben el kell különíteni a hibajavitást, új funkció létrehozását, stb... egymástól! |
 
 ---
