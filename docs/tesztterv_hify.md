@@ -120,22 +120,22 @@ public async Task <MetodusNev>()
 
 ## 5. Tavaszi ütemezés
 
-*Készítette: <név>*
+*Készítette: Petényi Bence Roland*
 
 | Időszak | Kapu | Tesztelési tevékenység | Felelős |
 |---|---|---|---|
-| 2026. december | C | <…> | <…> |
-| 2027. január | D | <…> | <…> |
-| 2027. február | D | <…> | <…> |
-| **2027.03.01.** | **24. alkalom – vizsgaremek-tesztelés** | <…> | <…> |
-| 2027. március – április közepe | E | <…> | <…> |
+| 2026. december | C | Felület működése | Petényi Bence Roland, Gattyán Tamás, Maixner Dominik |
+| 2027. január | C | Backend működése | Petényi Bence Roland, Gattyán Tamás, Maixner Dominik |
+| 2027. február | D | Integráció, alapok működése | Petényi Bence Roland, Gattyán Tamás, Maixner Dominik |
+| **2027.03.01.** | **24. alkalom – vizsgaremek-tesztelés** | Teljes frontend + backend működése | Petényi Bence Roland, Gattyán Tamás, Maixner Dominik |
+| 2027. március – április közepe | E | Felhasználó dokumentáció, pentest | Petényi Bence Roland, Gattyán Tamás, Maixner Dominik |
 
 ### 5.1 Tartalékterv
 
 Ha egy funkció 2–3 hetet csúszik:
 
-- **Ami elmaradhat:** <…>
-- **Ami nem maradhat el:** <…>
+- **Ami elmaradhat:** Szár elválasztás, vélemény nyilvánítás rendszer, videóklipp megjelenítés
+- **Ami nem maradhat el:** Sötét téma, teljes backend, teljes frontend, tesztelés, fiók rendszer, könyvtár rendszer
 
 ---
 
