@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #F3E5C9;
+    --color-secondary: #FFD8AA;
+    --color-accent: #F2ECD4;
+
+    --color-card-primary: #F4B144;
+    --color-card-secondary: #D89E41;
+
+    --color-button-primary: #BE7500;
+    --color-button-secondary: #C3A87D;
+    --color-button-alert: #EF6A6A;
+
+    --text-color-primary: rgb(0 0 0 / 75%);
+    --text-color-secondary: rgb(0 0 0 / 50%);
+
+    --box-shadow-color-primary: rgb(61 44 17 / 50%);
+    --box-shadow-color-secondary: var(--box-shadow-color-primary);
+}
