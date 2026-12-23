@@ -7,8 +7,7 @@ default:
 ensure-env:
 	@test -f .env || cp .env.example .env
 
-[arg('FLAGS', pattern='^(--seed|-s)( (--seed|-s))*$')]
-init *FLAGS: ensure-env
+init: ensure-env
     test -f .env || cp .env.example .env
     docker compose up -d --build
 
