@@ -1,0 +1,60 @@
+networks:
+  fullstack:
+
+volumes:
+  shared_composer:
+    external: true
+  shared_pnpm:
+    external: true
+
+services:
+  proxy:
+    image: traefik:v3.7.9
+    networks:
+      - fullstack
+    ports:
+      - 80:80
+      - 8080:8080
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./services/proxy/traefik.yml:/etc/traefik/traefik.yml
+  backend:
+    build: 
+      context: ./services/backend
+      dockerfile: Dockerfile
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend.rule=Host(`${DOMAIN_BACKEND:-backend.vm1.test}`)"
+    volumes:
+      - ./services/backend:/app
+      - /app/node_modules
+      - ./.env:/www/.env:rw
+      - ./services/backend:/www:rw
+    depends_on:
+      proxy:
+        condition: service_started
+    networks:
+      - fullstack
+    
+
+  frontend:
+    build: 
+      context: ./services/frontend
+      dockerfile: Dockerfile
+    depends_on:
+      proxy:
+        condition: service_started
+    user: "1000:1000"
+    entrypoint: ["fish"]
+    command: ["-c", "pnpm dev --host 0.0.0.0 --port 5173"]
+    volumes:
+      - ./services/frontend:/app:rw
+      - ./.env:/app/.env:ro
+      - shared_pnpm:/home/node/.pnpm-store
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN_FRONTEND:-frontend.vm1.test}`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.services.frontend.loadbalancer.server.port=5173"
+    networks:
+      - fullstack
