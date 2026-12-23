@@ -20,7 +20,7 @@ export default ({mode}) => {
 		server: {
 				host: true,
 				port: 5173,
-				allowedHosts: [process.env.VITE_FRONTEND_URL ?? 'localhost','frontend.vm1.test']
+				allowedHosts: [process.env.VITE_FRONTEND_URL ?? 'localhost']
 			},
 		resolve: {
 			alias: {
