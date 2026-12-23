@@ -1,0 +1,3 @@
+# Real folders instead of symlinks: links made in the Linux container are unreadable on Windows,
+# which breaks editor IntelliSense
+nodeLinker: hoisted
