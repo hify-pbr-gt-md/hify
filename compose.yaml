@@ -2,10 +2,7 @@ networks:
   fullstack:
 
 volumes:
-  shared_composer:
-    external: true
   shared_pnpm:
-    external: true
 
 services:
   proxy:
@@ -18,13 +15,14 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./services/proxy/traefik.yml:/etc/traefik/traefik.yml
+
   backend:
     build: 
       context: ./services/backend
       dockerfile: Dockerfile
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.backend.rule=Host(`${DOMAIN_BACKEND:-backend.vm1.test}`)"
+      - "traefik.http.routers.backend.rule=Host(`${DOMAIN_BACKEND:-backend.localhost}`)"
     volumes:
       - ./services/backend:/app
       - /app/node_modules
@@ -35,7 +33,6 @@ services:
         condition: service_started
     networks:
       - fullstack
-    
 
   frontend:
     build: 
@@ -53,7 +50,7 @@ services:
       - shared_pnpm:/home/node/.pnpm-store
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN_FRONTEND:-frontend.vm1.test}`)"
+      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN_FRONTEND:-localhost}`)"
       - "traefik.http.routers.frontend.entrypoints=web"
       - "traefik.http.services.frontend.loadbalancer.server.port=5173"
     networks:
