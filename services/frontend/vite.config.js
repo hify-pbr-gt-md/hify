@@ -4,6 +4,7 @@ import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import VueRouter from 'vue-router/vite'
+import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
@@ -18,11 +19,13 @@ export default ({mode}) => {
 			vue(),
 			vueDevTools(),
 			tailwindcss(),
+			VueI18nPlugin(),
 		],
 		server: {
 				host: true,
 				port: 5173,
-				allowedHosts: [process.env.VITE_FRONTEND_URL ?? 'localhost']
+				allowedHosts: [process.env.VITE_FRONTEND_URL ?? 'localhost'],
+				watch: { usePolling: true },
 			},
 		resolve: {
 			alias: {
