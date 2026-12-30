@@ -35,3 +35,10 @@ stop *ARGS:
 # Remove service(s)
 down *ARGS:
     docker compose down {{ARGS}}
+
+# Run database migrations: up, down, redo, create <name>
+migrate +ARGS='up':
+    docker compose exec backend npm run migrate {{ARGS}}
+
+migrate-fresh:
+    docker compose exec backend node-pg-migrate down 0 --timestamp
