@@ -37,6 +37,12 @@ services:
         condition: service_healthy
     networks:
       - fullstack
+    environment:
+      PGHOST: database
+      PGPORT: ${DB_PORT:-5432}
+      PGUSER: ${DB_USER:-hify}
+      PGPASSWORD: ${DB_PASSWORD:?Please set a database password in .env}
+      PGDATABASE: ${DB_NAME:-hify}
 
   frontend:
     build: 
