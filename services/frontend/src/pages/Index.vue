@@ -10,7 +10,7 @@ const { t } = useI18n()
 <template>
     <MainView>
         <template #sidebar>
-            <SidebarCard icon="/src/assets/logo.svg" to="index">{{ t('home') }}</SidebarCard>
+            <SidebarCard icon="/src/assets/logo.svg" :to="{ name: 'index' }">{{ t('home') }}</SidebarCard>
         </template>
 
         <p>Slot showcase</p>
