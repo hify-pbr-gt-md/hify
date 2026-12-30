@@ -70,7 +70,7 @@ services:
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:${DB_PORT:-5432}"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     command: -p ${DB_PORT:-5432}
     networks:
       - fullstack
