@@ -22,7 +22,10 @@ ensure-env:
     }
 
 init: ensure-env
+    npm i --prefix services/frontend
+    npm i --prefix services/backend
     docker compose up -d --build
+    just migrate
 
 # Start project
 start *ARGS:
@@ -45,4 +48,4 @@ migrate +ARGS='up':
     docker compose exec backend npm run migrate {{ARGS}}
 
 migrate-fresh:
-    docker compose exec backend node-pg-migrate down 0 --timestamp
+    docker compose exec backend npm run migrate down 0 --timestamp
