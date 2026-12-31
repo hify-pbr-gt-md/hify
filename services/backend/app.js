@@ -7,14 +7,14 @@ import healtcheck from './routes/healthcheck.js'
 const app = express();
 const port = 3000;
 
-app.all('/auth/{*any}', toNodeHandler(auth));
+app.all('/api/auth/{*any}', toNodeHandler(auth));
 
 app.use(express.json())
 
-app.use('/users', users)
-app.use('/healthcheck', healtcheck)
+app.use('/api/users', users)
+app.use('/api/healthcheck', healtcheck)
 
-app.get('/', (req, res) => {
+app.get('/api', (req, res) => {
   res.send('Hello World!');
 });
 

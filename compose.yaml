@@ -24,7 +24,7 @@ services:
     command: ["npm", "run", "dev"]
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.backend.rule=Host(`${DOMAIN_BACKEND:-backend.localhost}`)"
+      - "traefik.http.routers.backend.rule=(Host(`${DOMAIN:-localhost}`) && PathPrefix(`/api`))"
     volumes:
       - ./services/backend:/app
       - /app/node_modules
@@ -44,7 +44,7 @@ services:
       PGPASSWORD: ${DB_PASSWORD:?Please set a database password in .env}
       PGDATABASE: ${DB_NAME:-hify}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Please set an auth secret in .env}
-      BETTER_AUTH_URL: http://${DOMAIN_BACKEND:-backend.localhost}
+      BETTER_AUTH_URL: http://${DOMAIN}
 
   frontend:
     build: 
@@ -62,7 +62,7 @@ services:
       - shared_pnpm:/home/node/.pnpm-store
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN_FRONTEND:-localhost}`)"
+      - "traefik.http.routers.frontend.rule=Host(`${DOMAIN:-localhost}`)"
       - "traefik.http.routers.frontend.entrypoints=web"
       - "traefik.http.services.frontend.loadbalancer.server.port=5173"
     networks:
