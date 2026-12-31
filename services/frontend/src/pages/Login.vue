@@ -4,14 +4,15 @@ import BaseForm from '@components/BaseForm.vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n'
 import BaseInput from '@components/BaseInput.vue';
-
+import CdBackground from '@components/CdBackground.vue';
 const { t } = useI18n()
 
 
 </script>
 
 <template>
-    <div id="mainDiv" class="w-full bg-primary p-8 gap-8 h-fit min-h-screen text-primary flex truncate">
+    <div id="mainDiv" class="relative overlflow-hidden w-full bg-primary p-8 gap-8 h-fit min-h-screen text-primary flex truncate">
+        <CdBackground></CdBackground>
         <BaseForm :title="t('login')" class="sm:w-lg md:w-xl lg:w-xl xl:w-3xl block m-auto z-1">
             <div class="flex flex-col">
                 <label for="email" class="m-1">{{ t('email') }}</label>
