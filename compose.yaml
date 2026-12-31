@@ -28,8 +28,6 @@ services:
     volumes:
       - ./services/backend:/app
       - /app/node_modules
-      - ./.env:/www/.env:rw
-      - ./services/backend:/www:rw
     depends_on:
       proxy:
         condition: service_started
@@ -56,9 +54,9 @@ services:
     user: "1000:1000"
     entrypoint: ["fish"]
     command: ["-c", "pnpm dev --host 0.0.0.0 --port 5173"]
+    env_file: .env
     volumes:
       - ./services/frontend:/app:rw
-      - ./.env:/app/.env:ro
       - shared_pnpm:/home/node/.pnpm-store
     labels:
       - "traefik.enable=true"
