@@ -9,7 +9,7 @@ import { defineProps } from 'vue';
 </script>
 
 <template>
-    <div class="m-20 p-5 rounded-xl bg-secondary flex flex-col gap-2">
+    <div class="m-20 p-5 rounded-xl bg-form flex flex-col gap-2">
         <h1 class="font-bold m-auto text-center text-primary text-2xl" >{{ title }}</h1>
         <form action="submit" class="flex flex-col gap-5">
             <slot class="bg-accent"></slot>
