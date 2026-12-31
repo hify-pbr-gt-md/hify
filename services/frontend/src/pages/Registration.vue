@@ -3,7 +3,6 @@ import MainView from '@components/MainView.vue';
 import BaseForm from '@components/BaseForm.vue';
 import { RouterLink } from 'vue-router';
 import { useI18n } from 'vue-i18n'
-import BaseForm from '@components/BaseForm.vue';
 import BaseInput from '@components/BaseInput.vue';
 
 const { t } = useI18n()
