@@ -43,6 +43,8 @@ services:
       PGUSER: ${DB_USER:-hify}
       PGPASSWORD: ${DB_PASSWORD:?Please set a database password in .env}
       PGDATABASE: ${DB_NAME:-hify}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Please set an auth secret in .env}
+      BETTER_AUTH_URL: http://${DOMAIN_BACKEND:-backend.localhost}
 
   frontend:
     build: 

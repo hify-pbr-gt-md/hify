@@ -12,6 +12,7 @@
     "migrate": "node-pg-migrate"
   },
   "dependencies": {
+    "better-auth": "^1.7.32",
     "express": "^5.3.0",
     "pg": "^8.23.1"
   },
