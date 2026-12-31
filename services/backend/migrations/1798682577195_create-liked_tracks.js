@@ -8,14 +8,16 @@ export const shorthands = undefined;
  * @param run {() => void | undefined}
  * @returns {Promise<void> | void}
  */
+/*
+user_id: {
+        type: 'integer',
+        notNull: true,
+        references: '"users"',
+        onDelete: 'CASCADE',
+    },
+*/
 export const up = (pgm) => {
     pgm.createTable('liked_tracks',{
-        user_id: {
-            type: 'integer',
-            notNull: true,
-            references: '"users"',
-            onDelete: 'CASCADE',
-        },
         track_id: {
             type: 'integer',
             notNull: true,
