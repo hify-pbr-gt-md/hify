@@ -14,15 +14,15 @@ const { t } = useI18n()
         <BaseForm :title="t('login')" class="sm:w-lg md:w-xl lg:w-xl xl:w-3xl block m-auto z-1">
             <div class="flex flex-col">
                 <label for="email" class="m-1">{{ t('email') }}</label>
-                <input type="email" :placeholder="t('email')" class="bg-accent rounded-xl p-2">
+                <input type="email" :placeholder="t('email')" class="bg-amber-50 rounded-xl p-2">
             </div>
             <div class="flex flex-col">
                 <label for="email" class="m-1">{{ t('password') }}</label>
-                <input type="email" :placeholder="t('password')" class="bg-accent rounded-xl p-2">
+                <input type="email" :placeholder="t('password')" class="bg-amber-50 rounded-xl p-2">
             </div>
             <RouterLink class="text-center font-medium">{{ t('forgot') }}</RouterLink>
             <div class="flex flex-col gap-2">
-                <button class="bg-highlighted p-2 rounded-xl font-bold text-xl">{{ t('next') }}</button>
+                <button class="bg-button-special p-2 rounded-xl font-bold text-xl">{{ t('next') }}</button>
                 <RouterLink id="registration" class="border-2 p-2 rounded-xl font-bold text-xl text-center">{{ t('registration') }}</RouterLink>
             </div>
         </BaseForm>
@@ -30,6 +30,9 @@ const { t } = useI18n()
 </template>
 
 <style scoped>
+#mainDiv{
+    background-color: #FFF4DE;
+}
 #registration{
     border-color: #A98853;
     color: #A98853;
