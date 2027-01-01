@@ -15,13 +15,13 @@ export const up = (pgm) => {
         genre: { type: 'text', notNull: true },
         license: { type: 'text', notNull: true },
         attribution: { type: 'text', notNull: true, default: 'A Song on Hify' },
-        has_stems: { type: 'boolean', notNull: true, default: false },
+        hasStems: { type: 'boolean', notNull: true, default: false },
         visibility: { type: 'text', notNull: true, check: "visibility IN ('draft', 'published', 'removed')" },
-        length_ms: { type: 'integer', notNull: true },
+        length: { type: 'integer', notNull: true },
         bpm: { type: 'integer' },
         key: { type: 'text' },
-        created_at: { type: 'timestamptz', notNull: true, default: pgm.func('NOW()') },
-        published_at: { type: 'timestamptz' }
+        createdAt: { type: 'timestamptz', notNull: true, default: pgm.func('NOW()') },
+        publishedAt: { type: 'timestamptz' }
     })
 };
 
