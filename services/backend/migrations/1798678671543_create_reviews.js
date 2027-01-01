@@ -11,7 +11,7 @@ export const shorthands = undefined;
 export const up = (pgm) => {
     pgm.createTable('reviews',{
         id: 'id',
-        track_id: {
+        trackId: {
             type: 'integer',
             notNull: true,
             references: '"tracks"',
@@ -26,8 +26,8 @@ export const up = (pgm) => {
             type: 'string',
             notNull: false
         },
-        created_at: { type: 'timestamptz', notNull: true, default: pgm.func('NOW()') },
-        published_at: { type: 'timestamptz' }
+        createdAt: { type: 'timestamptz', notNull: true, default: pgm.func('NOW()') },
+        publishedAt: { type: 'timestamptz' }
     });
 };
 
