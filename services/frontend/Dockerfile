@@ -19,9 +19,12 @@ RUN mkdir -p /home/node/.config/fish/functions/ &&  printf 'function fish_prompt
         set stat (set_color red)" [$last_status]"(set_color normal)  \n\
     end  \n\
     string join "" -- (set_color green) "[frontend] " $PWD (set_color normal) $stat " >"  \n\
-end' > /home/node/.config/fish/functions/fish_prompt.fish 
+end' > /home/node/.config/fish/functions/fish_prompt.fish
+
+COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml /app/
 
 RUN pnpm config set store-dir $PNPM_STORE_DIR
 RUN pnpm config set trust-lockfile true
+RUN pnpm install
 
 ENTRYPOINT ["fish"]

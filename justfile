@@ -22,9 +22,9 @@ ensure-env:
     }
 
 init: ensure-env
-    docker compose run --rm frontend -c "pnpm install"
-    npm i --prefix services/backend
-    docker compose up -d --build
+    pnpm --dir services/frontend install
+    pnpm --dir services/backend install
+    docker compose up -d --build -V
     just migrate
 
 # Start project
