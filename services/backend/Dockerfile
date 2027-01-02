@@ -3,7 +3,7 @@ FROM node:24-alpine3.24
 ENV PNPM_STORE_DIR=/home/node/.pnpm-store
 
 RUN corepack enable pnpm
-RUN apk add --no-cache fish
+RUN apk add --no-cache fish ffmpeg
 
 RUN mkdir -p /app && chown -R node:node /app
 RUN mkdir -p /home/node/.pnpm-store && chown -R node:node /home/node/.pnpm-store
