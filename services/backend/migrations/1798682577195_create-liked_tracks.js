@@ -9,26 +9,21 @@ export const shorthands = undefined;
  * @returns {Promise<void> | void}
  */
 /*
-user_id: {
-        type: 'integer',
-        notNull: true,
-        references: '"users"',
-        onDelete: 'CASCADE',
-    },
+
 */
 export const up = (pgm) => {
     pgm.createTable('liked_tracks',{
-        trackId: {
-            type: 'integer',
-            notNull: true,
-            references: '"tracks"',
-            onDelete: 'CASCADE',
-        },
         userId: {
             type: 'text',
             notNull: true,
             references: '"user"',
             onDelete: 'CASCADE'
+        },
+        trackId: {
+            type: 'integer',
+            notNull: true,
+            references: '"tracks"',
+            onDelete: 'CASCADE',
         },
         createdAt: { type: 'timestamptz', notNull: true, default: pgm.func('NOW()') },
     });
