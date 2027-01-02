@@ -12,7 +12,7 @@ export const up = (pgm) => {
     pgm.addColumns('user', {
         role: { type: 'text', check: "role IN ('listener', 'artist', 'moderator')", notNull: true, default: 'listener' },
         locale: { type: 'text', check: 'LENGTH(locale) = 2', notNull: true, default: 'en' },
-        suspended_at: { type: 'timestamptz' }
+        suspendedAt: { type: 'timestamptz' }
     })
 };
 
@@ -22,5 +22,5 @@ export const up = (pgm) => {
  * @returns {Promise<void> | void}
  */
 export const down = (pgm) => {
-    pgm.dropColumns('user', ['role', 'locale', 'suspended_at'])
+    pgm.dropColumns('user', ['role', 'locale', 'suspendedAt'])
 };

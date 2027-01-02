@@ -22,10 +22,10 @@ ensure-env:
     }
 
 init: ensure-env
-    docker compose run --rm frontend -c "pnpm install"
-    npm i --prefix services/backend
-    docker compose up -d --build
-    just migrate
+    pnpm --dir services/frontend install
+    pnpm --dir services/backend install
+    docker compose up -d --build -V
+    just migrate-container
 
 # Start project
 start *ARGS:
@@ -43,9 +43,15 @@ stop *ARGS:
 down *ARGS:
     docker compose down {{ARGS}}
 
-# Run database migrations: up, down, redo, create <name>
-migrate +ARGS='up':
-    docker compose exec backend npm run migrate {{ARGS}}
+# Creates a new migration
+migration NAME:
+    pnpm --dir services/backend run migrate create {{NAME}}
 
+# Runs migrations
+migrate-container:
+    docker compose exec backend pnpm run migrate up
+
+# Resets database and applies migrations
 migrate-fresh:
-    docker compose exec backend npm run migrate down 0 --timestamp
+    docker compose exec backend pnpm run migrate down 0 --timestamp
+    just migrate-container

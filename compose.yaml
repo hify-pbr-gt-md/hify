@@ -2,7 +2,6 @@ networks:
   fullstack:
 
 volumes:
-  shared_pnpm:
   postgres_data:
 
 services:
@@ -21,10 +20,11 @@ services:
     build: 
       context: ./services/backend
       dockerfile: Dockerfile
-    command: ["npm", "run", "dev"]
+    command: ["-c", "pnpm run dev"]
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.backend.rule=(Host(`${DOMAIN:-localhost}`) && PathPrefix(`/api`))"
+      - "traefik.http.routers.backend.respondingtimeouts.readtimeout=600s"
     volumes:
       - ./services/backend:/app
       - /app/node_modules
@@ -57,7 +57,7 @@ services:
     env_file: .env
     volumes:
       - ./services/frontend:/app:rw
-      - shared_pnpm:/home/node/.pnpm-store
+      - /app/node_modules
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.frontend.rule=Host(`${DOMAIN:-localhost}`)"
