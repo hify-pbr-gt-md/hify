@@ -2,7 +2,7 @@
 import MainView from '@components/MainView.vue'
 import SidebarCard from '@components/SidebarCard.vue';
 import { useI18n } from 'vue-i18n'
-
+import MusicPlayer from '@components/MusicPlayer.vue';
 const { t } = useI18n()
 
 </script>
@@ -15,7 +15,9 @@ const { t } = useI18n()
 
         <p>Slot showcase</p>
         <p>A second item</p>
+        
     </MainView>
+    <MusicPlayer></MusicPlayer>
 </template>
 
 <i18n>
