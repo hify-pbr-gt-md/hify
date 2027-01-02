@@ -1,5 +1,5 @@
 import express from 'express'
-import db from '../lib/db.js'
+import db from '../lib/db.ts'
 const router = express.Router()
 
 router.get('/:id', async (req, res) => {

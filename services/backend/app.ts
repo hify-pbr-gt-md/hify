@@ -1,10 +1,10 @@
 import express from 'express';
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "./lib/auth.js";
-import users from './routes/users.js'
-import healtcheck from './routes/healthcheck.js'
+import { auth } from "./lib/auth.ts";
+import users from './routes/users.ts'
+import healtcheck from './routes/healthcheck.ts'
 import path from 'path'
-import tracks from './routes/tracks.js'
+import tracks from './routes/tracks.ts'
 
 const app = express();
 const port = 3000;

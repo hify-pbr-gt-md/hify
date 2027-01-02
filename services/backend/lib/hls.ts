@@ -5,7 +5,7 @@ import { promisify } from 'node:util'
 
 const run = promisify(execFile)
 
-export async function createHls(inputPath, trackId) {
+export async function createHls(inputPath: string, trackId: number) {
   const dir = path.join(import.meta.dirname, '../media/hls', String(trackId))
   await mkdir(dir, { recursive: true })
 
@@ -22,7 +22,7 @@ export async function createHls(inputPath, trackId) {
   ])
 }
 
-export async function getDuration(inputPath) {
+export async function getDuration(inputPath: string) {
   const { stdout } = await run('ffprobe', [
     '-v', 'error',
     '-format_whitelist', 'mp3,wav,flac,ogg,mov', // mov includes m4a
