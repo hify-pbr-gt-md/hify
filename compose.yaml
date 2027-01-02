@@ -24,6 +24,7 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.backend.rule=(Host(`${DOMAIN:-localhost}`) && PathPrefix(`/api`))"
+      - "traefik.http.routers.backend.respondingtimeouts.readtimeout=600s"
     volumes:
       - ./services/backend:/app
       - /app/node_modules
