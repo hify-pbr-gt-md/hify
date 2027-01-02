@@ -12,7 +12,7 @@ export const up = (pgm) => {
     pgm.createTable('reviews',{
         id: 'id',
         userid: {
-            type: 'integer',
+            type: 'text',
             notNull: true,
             references: '"user"',
             onDelete: 'CASCADE',
@@ -29,7 +29,7 @@ export const up = (pgm) => {
             check: "rating BETWEEN 1 AND 5"
         },
         comment: {
-            type: 'string',
+            type: 'text',
             notNull: false
         },
         createdAt: { type: 'timestamptz', notNull: true, default: pgm.func('NOW()') },

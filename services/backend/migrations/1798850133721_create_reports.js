@@ -10,7 +10,7 @@ export const shorthands = undefined;
  */
 export const up = (pgm) => {
     pgm.createTable('reports',{
-        id: 'id',
+        id: 'uuid',
         userId: {
             type: 'text',
             notNull: true,
@@ -31,4 +31,6 @@ export const up = (pgm) => {
  * @param run {() => void | undefined}
  * @returns {Promise<void> | void}
  */
-export const down = (pgm) => {};
+export const down = (pgm) => {
+    pgm.dropTable("reports")
+};
