@@ -11,6 +11,12 @@ export const shorthands = undefined;
 export const up = (pgm) => {
     pgm.createTable('reviews',{
         id: 'id',
+        userid: {
+            type: 'integer',
+            notNull: true,
+            references: '"user"',
+            onDelete: 'CASCADE',
+        },
         trackId: {
             type: 'integer',
             notNull: true,
