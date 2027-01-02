@@ -5,4 +5,4 @@
 .env.productio
 /node_module
 /vendor
-
+media/

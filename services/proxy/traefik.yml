@@ -3,5 +3,8 @@ api:
 entryPoints:
   web:
     address: ":80"
+    transport:
+      respondingTimeouts:
+        readTimeout: 10m
 providers:
   docker: {}
