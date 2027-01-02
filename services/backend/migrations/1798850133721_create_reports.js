@@ -22,7 +22,7 @@ export const up = (pgm) => {
             notNull: true,
             references: '"tracks"',
             onDelete: 'CASCADE',
-        },
+        }
     })
 };
 
